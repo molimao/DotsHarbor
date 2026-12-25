@@ -6,8 +6,9 @@ A local workbench for organizing AI-agent conversations, work tasks and schedule
 
 **Current release: 0.3.2 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account.
 
-<!-- Screenshot slot: docs/images/dotsharbor-en.png. Render only after the real asset and corresponding English UI are verified. -->
-<!-- Screenshot slot: docs/images/dotsharbor-zh-CN.png. Render only after the real asset is verified. -->
+![DotsHarbor English interface: fictional release readiness task, chat and task details](docs/images/dotsharbor-en.png)
+
+*Actual DotsHarbor 0.3.2 UI, captured in Chromium with a fictional project, seeded example messages and explicitly simulated task data. No real account or native task is connected.*
 
 ## What you can try today
 
@@ -53,6 +54,10 @@ Open your own Dot or coding assistant, paste the prompt below, and authorize acc
 Want to test it further, understand the architecture, or plan a real integration? Read the [deployment guide](docs/deployment.md), including screenshot/video capture instructions and safety requirements.
 
 ## 中文快速开始
+
+![DotsHarbor 中文界面：虚构的版本发布清单、对话与工作现场](docs/images/dotsharbor-zh-CN.png)
+
+*真实 DotsHarbor 0.3.2 界面截图：虚构项目、预置的示例对话和模拟任务数据。没有连接任何真实账号或原生任务。*
 
 DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话、工作任务和定时任务请求，支持独立聊天、消息排队、置顶、草稿、附件、已读状态、归档恢复及本地用量统计。
 

@@ -90,10 +90,10 @@ npm run dev -- --manual --host 127.0.0.1 --port 4173
 
 从真实本地演示截取，不使用伪造产品图，不出现浏览器私人标签页、账号名、通知或敏感信息。建议桌面尺寸 1440×900、移动端 390×844，清晰展示任务列表、聊天记录、输入框和任务信息。
 
-建议素材路径，**实际拍摄并复核后才添加到 README**：
+当前 README 已包含从真实 Chromium 界面捕获的双语虚构数据截图；未来新增素材仍须实际拍摄并复核：
 
-- `docs/images/dotsharbor-zh-CN.png`：真实中文界面截图。
-- `docs/images/dotsharbor-en.png`：选择 EN 后捕获实际英文界面，明确标注为虚构数据演示。
+- [中文截图](images/dotsharbor-zh-CN.png)：真实中文界面，虚构数据。
+- [英文截图](images/dotsharbor-en.png)：实际英文界面，虚构数据。
 - `docs/images/dotsharbor-demo.mp4`（可选）：20–30 秒的真实录屏。
 
 录屏内容：选择 Test task A，点击置顶，输入虚构消息，等待「Local simulation」回复，再切换任务和打开模拟定时任务视图。保留 Demo 标记，明确不是连接真实账户的演示。检查原始分辨率并确认无隐私信息，再提交素材。

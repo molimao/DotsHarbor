@@ -92,10 +92,10 @@ The simulated consumer is disabled in this mode. Messages can remain queued unti
 
 Record a fresh local demo using purely synthetic data. Avoid private tabs, browser account names, notifications and other sensitive information. For consistent screenshots use a desktop viewport around 1440×900 and a mobile viewport around 390×844. Show one task selected, a visible transcript, composer and task context. Capture the actual UI, not a fabricated mock.
 
-Suggested asset paths, **only after actual capture and review**:
+The README includes these real Chromium captures of the same bilingual UI with fictional fixture data. Future assets should be captured and reviewed before linking:
 
-- `docs/images/dotsharbor-zh-CN.png`: Chinese interface, actual local demo.
-- `docs/images/dotsharbor-en.png`: English interface captured after selecting EN; caption must identify the synthetic demo.
+- [Chinese interface screenshot](images/dotsharbor-zh-CN.png): actual local demo with fictional fixture data.
+- [English interface screenshot](images/dotsharbor-en.png): actual English UI with fictional fixture data.
 - `docs/images/dotsharbor-demo.mp4` (optional): actual screen recording, 20–30 seconds.
 
 Demo sequence: choose Test task A, pin it, send a fictional message, wait for the Local simulation reply, then switch conversations and open the simulated schedule view. Make the Demo label visible and caption the video as a synthetic preview. No live provider is involved.
