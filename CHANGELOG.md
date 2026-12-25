@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.2 (synthetic preview)
+- Chinese and English UI controls, accessibility labels, and status text; language choice persists on the browser. User and synthetic message contents remain unchanged.
+- Bilingual setup and integration guidance, including a copy-to-Dot setup prompt.
+- Existing mock queue, schedule, attachment and account-isolation boundaries remain unchanged.
+
 ## 0.3.1 (synthetic preview)
 - Clearly label simulated scheduling controls, pending and completed mock requests; never navigate to a real native task from demo mode.
 - Add a local HTTP acceptance case demonstrating that simulated scheduling leaves the sample schedule unchanged.

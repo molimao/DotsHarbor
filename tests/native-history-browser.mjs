@@ -16,7 +16,7 @@ try {
  const now=new Date().toISOString();
  const saved=await rpc('replace_native_history_page',{taskId:'task-a',threadId,expectedVersion:0,page:{observedAt:now,coverage:'latest_partial',filteredCount:1,records:[{messageId:'synthetic-1',turnId,source:'final_assistant',terminalOutcome:'completed',createdAt:now,text:'Native cache A only'}]}});
  assert.equal(saved.status,'verified');
- page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>errors.push(String(e)));
+ page=await browser.newPage({viewport:{width:1440,height:900},locale:"zh-CN"});page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(base);
  await page.locator('#sections button[data-section=tasks]').click();
  await page.locator('[data-task="task-a"]').click();

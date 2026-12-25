@@ -409,3 +409,7 @@ dialog::backdrop{background:#0008}
 .pin-mark{display:inline-block;margin-inline-end:.35rem;color:#d9a441;font-size:.82em;vertical-align:baseline}.conversation.is-pinned .conversation-title{font-weight:650}#pinCurrent[aria-pressed=true]{color:#d9a441}.demo-notice{font-size:.75rem;color:var(--muted);padding:4px 8px;white-space:nowrap}
 
 .schedule-demo-notice{padding:10px 12px;margin:0 0 14px;border:1px solid var(--line);border-radius:9px;background:var(--sub);font-size:13px;line-height:1.6;color:var(--text)}
+
+.locale-select{font:inherit;font-size:11px;max-width:58px;min-width:48px;padding:4px 2px;border:1px solid var(--line,#39414e);border-radius:6px;background:var(--bg);color:inherit;cursor:pointer;flex-shrink:0}.locale-select:focus-visible{outline:2px solid var(--accent,#9198ff);outline-offset:2px}
+
+.section-nav button>span.locale-label,.new-chat span.locale-label{display:inline;width:auto;height:auto;min-width:0;flex:1 1 auto;align-self:auto;color:inherit;background:none;border:0;font:inherit;text-align:left}.brand .locale-select{margin-left:auto}.brand .icon{margin-left:0}

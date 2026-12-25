@@ -1,6 +1,6 @@
 {
   "name": "dotsharbor",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,6 +11,6 @@
     "validate": "node scripts/validate-artifact.mjs",
     "test": "node --test tests/*.test.mjs",
     "dev": "node tests/local-ui-server.mjs",
-    "test:browser": "node tests/browser-e2e.mjs && node tests/native-history-browser.mjs && node tests/demo-flow-browser.mjs"
+    "test:browser": "node tests/browser-e2e.mjs && node tests/native-history-browser.mjs && node tests/demo-flow-browser.mjs && node tests/i18n-browser.mjs"
   }
 }

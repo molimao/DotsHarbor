@@ -1,50 +1,85 @@
 # DotsHarbor
-An independent workbench prototype for organizing AI-agent conversations and task progress. This repository contains a **synthetic local demo** and an experimental integration surface, not a public service or an official OpenAI product.
 
-## What works
-- Project and task navigation; separate conversation histories, message queue, and task context.
-- Drafts, attachments, read/unread state, responsive layout, and reversible conversation archive/remove.
-- Explicit workbench message quotation (not a native threaded reply), and local usage aggregates with Unicode character counts, task counts and verified latency. Official Dot tokens and quota are not available; no model token estimate.
-- Owner-scoped worker routes, a SQLite/D1-compatible data model, revision-aware synchronization, and automation metadata.
-- Native task dispatch and event delivery require explicit, documented platform support and authorization. Webhook delivery is not enabled by this repository; the local demo does not connect to or control any real ChatGPT account.
+A local workbench for organizing AI-agent conversations, work tasks and scheduled-task requests in one place.
 
-## Local demo (Node.js 22.13+, Bash)
-```sh
+[English](#quick-start) · [简体中文](#中文快速开始) · [Deployment and integration](docs/deployment.md) · [部署与集成指南](docs/deployment.zh-CN.md)
+
+**Current release: 0.3.2 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account.
+
+<!-- Screenshot slot: docs/images/dotsharbor-en.png. Render only after the real asset and corresponding English UI are verified. -->
+<!-- Screenshot slot: docs/images/dotsharbor-zh-CN.png. Render only after the real asset is verified. -->
+
+## What you can try today
+
+- Separate chats, grouped work tasks and scheduled-task views.
+- A message queue with simulated processing and terminal replies, automatic refresh, draft preservation, read/unread state, and reversible archive/remove.
+- Browser-local conversation pinning, attachments and explicit workbench quotations; local usage counts, not official model tokens or quota.
+- A local mock task handoff and simulated schedule edit. Neither opens nor changes a real native task or schedule.
+
+Choose EN or 中文 in the sidebar to switch interface language. The preference persists in the browser; free-form task and chat text is preserved, and synthetic example messages may stay in their original language. Native Dot history, real dispatch, instant streaming, event webhooks and real schedule changes are **not enabled**.
+
+## Quick start
+
+Use Git, Bash, npm and **Node.js 24 recommended** (the package declares Node.js >=22.13). On Windows, use an environment with Bash, such as WSL.
+
+```bash
+git clone https://github.com/molimao/DotsHarbor.git
+cd DotsHarbor
+npm ci --ignore-scripts
 npm run build
 npm run validate
 npm test
 npm run dev -- --host 127.0.0.1 --port 4173
 ```
 
-Open http://127.0.0.1:4173. The demo uses an in-memory database with fictional fixtures and simulated authentication. **Do not expose this demo to the internet.** Do not set its host to a public interface. All demo state is disposable. The included worker relies on verified owner identity headers from a trusted hosting environment; never trust caller-supplied identity headers in a self-hosted deployment. Configure your own hosting project, verified authentication, private storage, authorization, and supported native APIs before a real deployment. No live account, keys, task IDs or private instance data is included.
+Open <http://127.0.0.1:4173> in a browser on the same machine. Stop with Ctrl+C. If the port is occupied, choose another unused loopback port.
 
-## Development and limitations
-This early preview is not production-ready for arbitrary self-hosting. The worker source is assembled from individual modules; generated outputs and local state are excluded from version control. The tests exercise the local API and queue with synthetic data. Optional browser tests require a separately installed Playwright and Chromium. See source for interface boundaries. Never publish your own task snapshot, uploaded files, or identity credentials.
+**Local demo only.** The database is in memory and resets on restart; some browser-local preferences and drafts persist. Never enter real private information, bind the demo to a public address, or forward the port through a public tunnel.
 
-## 中文
-DotsHarbor 是独立的 AI 任务和会话工作台原型，支持分类任务、独立对话、消息队列、附件、已读状态与任务背景。此公开版本使用虚构数据，不连接任何真实账户。按上方命令启动本地演示；真实原生任务交互需具体平台接口、授权及安全部署，不代表官方能力已开放。
+### Ask your own Dot to set it up
 
-Project and service names are used for interoperability descriptions, not to imply affiliation.
+Open your own Dot or coding assistant, paste the prompt below, and authorize access to a suitable workspace if needed. Sharing the GitHub link alone does not install or connect anything.
 
-## Version 0.3.1: try the workflow
-1. Open **工作任务** (Work tasks), choose **Test task A**, and click the star to pin it. Pins are browser-local and keep their priority after refresh. The list marks pinned items.
-2. Enter a synthetic message and press Enter (Shift+Enter inserts a newline). The local demo adapter admits the message, displays queued/processing state, and reconciles a simulated terminal reply automatically in a few seconds. The message is not replayed when the page reloads. Every generated reply is explicitly labelled **Local simulation**.
-3. Click **模拟任务入口** (Mock task handoff). This opens a local placeholder, not a real account or installed native client. Return to the workbench and switch to another conversation: its history remains separate.
-4. The main refresh preserves the selected conversation and unsent draft, refreshes the active message history, and retains the last successful snapshot if one data source cannot be read. Queue polling remains adaptive. Choose **定时任务** (Scheduled tasks) to inspect the clearly labelled mock schedule: simulated saving, pausing or enabling only queues a local demo request, and the mock adapter reports that no real schedule changed. Placeholder schedule links are non-clickable in the local demo. Real native history and scheduling require an authorized integration.
+> Please inspect the public repository https://github.com/molimao/DotsHarbor. In a new local workspace, check Git, Bash, npm and Node.js (24 recommended), clone the repository, inspect package.json and the security notes, then run npm ci --ignore-scripts, npm run build, npm run validate and npm test. If these succeed, launch the synthetic demo on 127.0.0.1:4173 and verify one simulated message from queue to terminal reply. Tell me the actual test result and how to open the local page on the selected machine. Do not expose the server publicly, import personal chats, use account credentials, or enable native integrations without my explicit approval. If the environment cannot complete a step, tell me exactly which step and why.
 
-### Test it
-```sh
-npm ci --ignore-scripts
-npm run build
-npm run validate
-npm test
-# Optional true browser checks: install Playwright and Chromium in a separate development environment,
-# then run the browser suite. No browser dependency is needed to run the demo.
-npm install --no-save --package-lock=false playwright
-npx playwright install chromium
-npm run test:browser
-```
-The automated HTTP acceptance test starts the same loopback demo server used in the quickstart and checks mock admission/terminal lifecycle, duplicate suppression, task isolation, local handoff, and cross-origin/Host rejection. Browser tests additionally exercise actual controls. For queue debugging, `npm run dev -- --manual` turns off the local simulated adapter; the example queue stays pending until a test client moves it.
+### Try the workflow
 
-### Integration boundary and security
-The local adapter is an injected mock of the queue interface in `scripts/demo-adapter.mjs`. It has no provider endpoint, account, credentials, or network behavior. No files are delivered to agents; file-bearing messages get an explicit simulation notice. A production integration would need independent authentication, verified admission and terminal receipts, idempotency, encrypted private persistence, and user-approved external actions. Do not infer that a URL, protocol, or tool schema in this example proves the availability of a platform API. In particular, this does not enable real native task dispatch, instant streaming, or event webhooks. All local SQLite state resets on server restart; only browser-local UI preferences/drafts may persist. Do not enter real private data.
+1. Choose **Tasks / 工作任务** → **Test task A**. Click the star to pin it and refresh; browser-local pin order is retained.
+2. Send a fictional message with Enter (Shift+Enter inserts a newline). Watch the queued/processing state become a reply explicitly marked **Local simulation**.
+3. Click **Demo task source / 模拟任务入口**. This opens a local placeholder. Return and switch to Test task B to see its separate history.
+4. Open **Schedules / 定时任务**, inspect a sample schedule and try a simulated edit. The adapter reports that no real schedule changed.
+5. Try a draft, refresh, then return to the same chat. The draft remains until you send it. Usage displays local character counts, not model tokens.
+
+Want to test it further, understand the architecture, or plan a real integration? Read the [deployment guide](docs/deployment.md), including screenshot/video capture instructions and safety requirements.
+
+## 中文快速开始
+
+DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话、工作任务和定时任务请求，支持独立聊天、消息排队、置顶、草稿、附件、已读状态、归档恢复及本地用量统计。
+
+在侧栏选择 EN 或中文即可切换界面语言，选择会保存在浏览器中；输入的任务、会话文本保持原文，虚构示例消息也可能保留原语言。
+
+**0.3.2 是虚构数据演示版，不是官方 OpenAI 产品。** 每一条模拟回复都明确标注，模拟定时任务不会修改真实计划，暂未启用真实 Dot 原生派发、实时流式回复、事件 Webhook 或真实账户接入。
+
+准备 Git、Bash、npm 和 Node.js（推荐 24，最低声明版本 22.13；Windows 可通过 WSL 使用 Bash），复制上方 Quick start 命令，在同一台机器的浏览器打开 <http://127.0.0.1:4173>。停止时按 Ctrl+C。
+
+### 把项目交给自己的 Dot
+
+在你的 Dot 或编码助手中粘贴这段话。如果它需要工作区权限，请按实际需求授权；仅发送仓库链接不会自动安装或连接账号。
+
+> 请检查公开项目 https://github.com/molimao/DotsHarbor，在一个新的本地工作区执行。先检查 Git、Bash、npm 和 Node.js（推荐 24），克隆项目，阅读 package.json 和安全说明，依次执行 npm ci --ignore-scripts、npm run build、npm run validate、npm test。通过后在 127.0.0.1:4173 启动虚构数据演示，测试一条模拟消息从排队到最终回复，并把真实测试结果、开发服务地址和打开方式告诉我。不要公网暴露服务，不导入个人会话，不使用账号密钥，未经我明确批准不得启用原生集成。如果某一步无法完成，请说明具体原因。
+
+### 体验顺序
+
+1. 进入「工作任务」，选 Test task A，点击星标置顶，刷新确认。
+2. 发送任意虚构消息，Enter 发送、Shift+Enter 换行，观察排队与最终模拟回复。
+3. 点击「模拟任务入口」，返回后切到 Test task B，确认两个会话历史相互独立。
+4. 进入「定时任务」，查看并编辑模拟计划；真实计划不会改变。
+5. 输入草稿后刷新，确认草稿保留。
+
+本地演示的数据库重启清空，部分浏览器设置及草稿可能保留。**不要填写真实隐私数据、公开监听地址或开启公网隧道。** 进一步自测、截图录屏和真实集成的前置要求见 [中文部署与集成指南](docs/deployment.zh-CN.md)。
+
+## Contributing
+
+Start with small, reproducible improvements and synthetic examples. Run the build, validation and tests before opening a pull request. See the [development workflow](docs/deployment.md#development-and-contributing) and [Security policy](SECURITY.md). Do not put private account data, credentials, task snapshots or actual conversation history in issues or screenshots.
+
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
