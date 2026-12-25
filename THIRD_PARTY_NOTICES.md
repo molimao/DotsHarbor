@@ -1,0 +1,2 @@
+# Third-party notices
+The source uses standard web APIs, Node.js built-in modules, and optional Playwright for local browser tests. These dependencies retain their own license terms. MCP and OpenAI service names describe interoperability only; no service branding, SDK implementation, official logo, user data, or proprietary account information is included. The demo build is local and does not deploy to any service.

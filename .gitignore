@@ -1,0 +1,12 @@
+dist/
+worker/index.js
+site.tar.gz
+node_modules/
+.env
+.env.*
+*.sqlite*
+*.log
+*.tar.gz
+.DS_Store
+
+.openai/
