@@ -1,0 +1,45 @@
+name: Synthetic bilingual QA (preview branch only)
+on:
+  push:
+    branches: ['qa/0.3.2-bilingual']
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # official v4 ref
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # official v4 ref
+        with:
+          node-version: '24.24.0'
+      - name: Install verified locks, build and test
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix qa --ignore-scripts
+          npm run build
+          npm run validate
+          npm test
+          ./qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Real Chromium browser acceptance
+        env:
+          NODE_PATH: ${{ github.workspace }}/qa/node_modules
+        run: |
+          failed=0
+          for file in tests/browser-e2e.mjs tests/native-history-browser.mjs tests/demo-flow-browser.mjs tests/i18n-browser.mjs; do
+            echo "Running $file"
+            timeout 90s node "$file" || failed=1
+          done
+          exit "$failed"
+      - name: Capture two genuine synthetic screenshots
+        if: ${{ !cancelled() }}
+        run: timeout 90s node qa/capture.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # official v4 ref
+        if: ${{ !cancelled() }}
+        with:
+          name: synthetic-bilingual-screenshots
+          path: qa-artifacts/*.png
+          if-no-files-found: error
+          retention-days: 1
