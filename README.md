@@ -1,10 +1,14 @@
 # DotsHarbor
 
-A local workbench for organizing AI-agent conversations, work tasks and scheduled-task requests in one place.
+DotsHarbor began with a problem in ChatGPT Dots: following multiple long-running tasks in one conversation window is cumbersome. It explores a dedicated workspace for switching between task conversations, seeing unread replies and managing schedule requests.
 
-[English](#quick-start) · [简体中文](#中文快速开始) · [Deployment and integration](docs/deployment.md) · [部署与集成指南](docs/deployment.zh-CN.md)
+源于 ChatGPT Dots 多任务会话不易追踪的体验：把独立任务聊天、未读消息和定时任务集中在一个工作台。当前公开版本仅使用虚构数据，不接入真实账号。
 
-**Current release: 0.3.2 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account.
+[Run local demo / 本地体验](#quick-start) · [简体中文](#中文快速开始) · [Ask your Dot / 交给 Dot](#ask-your-own-dot-to-set-it-up) · [v0.3.3 preview release](https://github.com/molimao/DotsHarbor/releases/tag/v0.3.3) · [Contribute / 参与贡献](#contributing)
+
+[Deployment and integration](docs/deployment.md) · [部署与集成指南](docs/deployment.zh-CN.md)
+
+**Current release: 0.3.3 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account. The local demo needs no API key or account login.
 
 ![DotsHarbor English interface: fictional release readiness task, chat and task details](docs/images/dotsharbor-en.png)
 
@@ -13,6 +17,7 @@ A local workbench for organizing AI-agent conversations, work tasks and schedule
 ## What you can try today
 
 - Separate chats, grouped work tasks and scheduled-task views.
+- One-click ordinary reply options for explicit assistant prompts; earlier choices remain read-only. Choices are normal local messages, never native approvals.
 - A message queue with simulated processing and terminal replies, automatic refresh, draft preservation, read/unread state, and reversible archive/remove.
 - Browser-local conversation pinning, attachments and explicit workbench quotations; local usage counts, not official model tokens or quota.
 - A local mock task handoff and simulated schedule edit. Neither opens nor changes a real native task or schedule.
@@ -24,7 +29,7 @@ Choose EN or 中文 in the sidebar to switch interface language. The preference 
 Use Git, Bash, npm and **Node.js 24 recommended** (the package declares Node.js >=22.13). On Windows, use an environment with Bash, such as WSL.
 
 ```bash
-git clone https://github.com/molimao/DotsHarbor.git
+git clone --branch v0.3.3 --depth 1 https://github.com/molimao/DotsHarbor.git
 cd DotsHarbor
 npm ci --ignore-scripts
 npm run build
@@ -41,13 +46,13 @@ Open <http://127.0.0.1:4173> in a browser on the same machine. Stop with Ctrl+C.
 
 Open your own Dot or coding assistant, paste the prompt below, and authorize access to a suitable workspace if needed. Sharing the GitHub link alone does not install or connect anything.
 
-> Please inspect the public repository https://github.com/molimao/DotsHarbor. In a new local workspace, check Git, Bash, npm and Node.js (24 recommended), clone the repository, inspect package.json and the security notes, then run npm ci --ignore-scripts, npm run build, npm run validate and npm test. If these succeed, launch the synthetic demo on 127.0.0.1:4173 and verify one simulated message from queue to terminal reply. Tell me the actual test result and how to open the local page on the selected machine. Do not expose the server publicly, import personal chats, use account credentials, or enable native integrations without my explicit approval. If the environment cannot complete a step, tell me exactly which step and why.
+> Please inspect the public repository https://github.com/molimao/DotsHarbor. In a new local workspace, check Git, Bash, npm and Node.js (24 recommended), clone the v0.3.3 tag in a new checkout, inspect package.json and the security notes, then run npm ci --ignore-scripts, npm run build, npm run validate and npm test. If these succeed, launch the synthetic demo on 127.0.0.1:4173 and verify one simulated message from queue to terminal reply. Tell me the actual test result and how to open the local page on the selected machine. Do not expose the server publicly, import personal chats, use account credentials, or enable native integrations without my explicit approval. If the environment cannot complete a step, tell me exactly which step and why.
 
 ### Try the workflow
 
 1. Choose **Tasks / 工作任务** → **Test task A**. Click the star to pin it and refresh; browser-local pin order is retained.
 2. Send a fictional message with Enter (Shift+Enter inserts a newline). Watch the queued/processing state become a reply explicitly marked **Local simulation**.
-3. Click **Demo task source / 模拟任务入口**. This opens a local placeholder. Return and switch to Test task B to see its separate history.
+3. Click **Demo task source / 模拟任务入口**. This opens a local placeholder. Return and switch to Test task B for fictional options. Click one option once to send a normal reply; the local demo queues and simulates it. An existing unrelated draft is kept.
 4. Open **Schedules / 定时任务**, inspect a sample schedule and try a simulated edit. The adapter reports that no real schedule changed.
 5. Try a draft, refresh, then return to the same chat. The draft remains until you send it. Usage displays local character counts, not model tokens.
 
@@ -63,7 +68,9 @@ DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话�
 
 在侧栏选择 EN 或中文即可切换界面语言，选择会保存在浏览器中；输入的任务、会话文本保持原文，虚构示例消息也可能保留原语言。
 
-**0.3.2 是虚构数据演示版，不是官方 OpenAI 产品。** 每一条模拟回复都明确标注，模拟定时任务不会修改真实计划，暂未启用真实 Dot 原生派发、实时流式回复、事件 Webhook 或真实账户接入。
+**一键选择体验：** 打开 Test task B，点击明确选项即发送一条普通模拟消息，旧选项只展示，不执行平台审批。其他草稿、附件及引用不会被覆盖。
+
+**0.3.3 是虚构数据演示版，不是官方 OpenAI 产品。** 每一条模拟回复都明确标注，模拟定时任务不会修改真实计划，暂未启用真实 Dot 原生派发、实时流式回复、事件 Webhook 或真实账户接入。
 
 准备 Git、Bash、npm 和 Node.js（推荐 24，最低声明版本 22.13；Windows 可通过 WSL 使用 Bash），复制上方 Quick start 命令，在同一台机器的浏览器打开 <http://127.0.0.1:4173>。停止时按 Ctrl+C。
 
@@ -71,7 +78,7 @@ DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话�
 
 在你的 Dot 或编码助手中粘贴这段话。如果它需要工作区权限，请按实际需求授权；仅发送仓库链接不会自动安装或连接账号。
 
-> 请检查公开项目 https://github.com/molimao/DotsHarbor，在一个新的本地工作区执行。先检查 Git、Bash、npm 和 Node.js（推荐 24），克隆项目，阅读 package.json 和安全说明，依次执行 npm ci --ignore-scripts、npm run build、npm run validate、npm test。通过后在 127.0.0.1:4173 启动虚构数据演示，测试一条模拟消息从排队到最终回复，并把真实测试结果、开发服务地址和打开方式告诉我。不要公网暴露服务，不导入个人会话，不使用账号密钥，未经我明确批准不得启用原生集成。如果某一步无法完成，请说明具体原因。
+> 请检查公开项目 [DotsHarbor](https://github.com/molimao/DotsHarbor)，在一个新的本地工作区执行。先检查 Git、Bash、npm 和 Node.js（推荐 24），克隆 v0.3.3 标签，阅读 package.json 和安全说明，依次执行 npm ci --ignore-scripts、npm run build、npm run validate、npm test。通过后在 127.0.0.1:4173 启动虚构数据演示，测试一条模拟消息从排队到最终回复，并把真实测试结果、开发服务地址和打开方式告诉我。不要公网暴露服务，不导入个人会话，不使用账号密钥，未经我明确批准不得启用原生集成。如果某一步无法完成，请说明具体原因。
 
 ### 体验顺序
 
@@ -85,6 +92,8 @@ DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话�
 
 ## Contributing
 
-Start with small, reproducible improvements and synthetic examples. Run the build, validation and tests before opening a pull request. See the [development workflow](docs/deployment.md#development-and-contributing) and [Security policy](SECURITY.md). Do not put private account data, credentials, task snapshots or actual conversation history in issues or screenshots.
+Start with a small, reproducible improvement using fictional examples. Open an [issue](https://github.com/molimao/DotsHarbor/issues) for a specific usability problem or submit a [pull request](https://github.com/molimao/DotsHarbor/pulls) with a focused fix. Good first contributions include keyboard navigation, responsive layout, translation and local demo reliability. Run the build, validation and tests first; describe what you verified and what remains untested. See the [development workflow](docs/deployment.md#development-and-contributing) and [Security policy](SECURITY.md). Do not put private account data, credentials, task snapshots or actual conversation history in issues or screenshots.
+
+欢迎提交可复现的界面问题或小型改进，例如键盘导航、移动端布局、翻译与本地演示可靠性。提交前运行构建、验证和测试，并说明实际验收结果。请勿在 Issue、截图或补丁中包含真实账号、密钥、任务快照和个人会话。
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

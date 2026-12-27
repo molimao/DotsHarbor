@@ -4,10 +4,10 @@
 
 ## Supported setup: local preview
 
-The 0.3.2 release is a local-only synthetic demo. It needs Git, Bash, npm and Node.js >=22.13 (Node 24 recommended). No API keys, model provider, account login, remote database or Playwright installation is required for the basic demo.
+The 0.3.3 release is a local-only synthetic demo. It needs Git, Bash, npm and Node.js >=22.13 (Node 24 recommended). No API keys, model provider, account login, remote database or Playwright installation is required for the basic demo.
 
 ```bash
-git clone https://github.com/molimao/DotsHarbor.git
+git clone --branch v0.3.3 --depth 1 https://github.com/molimao/DotsHarbor.git
 cd DotsHarbor
 node --version
 npm ci --ignore-scripts

@@ -1,4 +1,10 @@
 # Changelog
+## 0.3.3 (synthetic preview)
+- Bilingual explicit assistant reply choices, one-click normal message submission and read-only historical options.
+- Preserve unrelated drafts, quotes and attachments; retry a lost receipt using the same idempotency key.
+- Fictional choice examples in the local demo; no native approvals, real account connectivity, or external dispatch.
+- Clarified bilingual setup, release pin and contribution guidance.
+
 ## 0.3.2 (synthetic preview)
 - Chinese and English UI controls, accessibility labels, and status text; language choice persists on the browser. User and synthetic message contents remain unchanged.
 - Bilingual setup and integration guidance, including a copy-to-Dot setup prompt and actual Chromium screenshots of clearly fictional demo data.
