@@ -4,11 +4,11 @@ DotsHarbor began with a problem in ChatGPT Dots: following multiple long-running
 
 源于 ChatGPT Dots 多任务会话不易追踪的体验：把独立任务聊天、未读消息和定时任务集中在一个工作台。当前公开版本仅使用虚构数据，不接入真实账号。
 
-[Run local demo / 本地体验](#quick-start) · [简体中文](#中文快速开始) · [Ask your Dot / 交给 Dot](#ask-your-own-dot-to-set-it-up) · [v0.3.3 preview release](https://github.com/molimao/DotsHarbor/releases/tag/v0.3.3) · [Contribute / 参与贡献](#contributing)
+[Run local demo / 本地体验](#quick-start) · [简体中文](#中文快速开始) · [Ask your Dot / 交给 Dot](#ask-your-own-dot-to-set-it-up) · [v0.3.4 preview release](https://github.com/molimao/DotsHarbor/releases/tag/v0.3.4) · [Contribute / 参与贡献](#contributing)
 
 [Deployment and integration](docs/deployment.md) · [部署与集成指南](docs/deployment.zh-CN.md)
 
-**Current release: 0.3.3 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account. The local demo needs no API key or account login.
+**Current release: 0.3.4 · MIT · Synthetic local preview.** DotsHarbor is an independent prototype, not an official OpenAI product or a hosted service. It does not connect to your real Dot or ChatGPT account. The local demo needs no API key or account login.
 
 ![DotsHarbor English interface: fictional release readiness task, chat and task details](docs/images/dotsharbor-en.png)
 
@@ -24,12 +24,16 @@ DotsHarbor began with a problem in ChatGPT Dots: following multiple long-running
 
 Choose EN or 中文 in the sidebar to switch interface language. The preference persists in the browser; free-form task and chat text is preserved, and synthetic example messages may stay in their original language. Native Dot history, real dispatch, instant streaming, event webhooks and real schedule changes are **not enabled**.
 
+### New in v0.3.4
+
+The synthetic demo now prioritizes eligible messages across independent conversations, retains drafts and request keys when delivery cannot be confirmed, reconciles exact saved history without automatically resending, and protects lease-expiry and terminal-reply transitions. The interface avoids redundant transcript refreshes while preserving local demo boundaries. These changes do not enable real native dispatch or instant streaming.
+
 ## Quick start
 
 Use Git, Bash, npm and **Node.js 24 recommended** (the package declares Node.js >=22.13). On Windows, use an environment with Bash, such as WSL.
 
 ```bash
-git clone --branch v0.3.3 --depth 1 https://github.com/molimao/DotsHarbor.git
+git clone --branch v0.3.4 --depth 1 https://github.com/molimao/DotsHarbor.git
 cd DotsHarbor
 npm ci --ignore-scripts
 npm run build
@@ -46,7 +50,7 @@ Open <http://127.0.0.1:4173> in a browser on the same machine. Stop with Ctrl+C.
 
 Open your own Dot or coding assistant, paste the prompt below, and authorize access to a suitable workspace if needed. Sharing the GitHub link alone does not install or connect anything.
 
-> Please inspect the public repository https://github.com/molimao/DotsHarbor. In a new local workspace, check Git, Bash, npm and Node.js (24 recommended), clone the v0.3.3 tag in a new checkout, inspect package.json and the security notes, then run npm ci --ignore-scripts, npm run build, npm run validate and npm test. If these succeed, launch the synthetic demo on 127.0.0.1:4173 and verify one simulated message from queue to terminal reply. Tell me the actual test result and how to open the local page on the selected machine. Do not expose the server publicly, import personal chats, use account credentials, or enable native integrations without my explicit approval. If the environment cannot complete a step, tell me exactly which step and why.
+> Please inspect the public repository https://github.com/molimao/DotsHarbor. In a new local workspace, check Git, Bash, npm and Node.js (24 recommended), clone the v0.3.4 tag in a new checkout, inspect package.json and the security notes, then run npm ci --ignore-scripts, npm run build, npm run validate and npm test. If these succeed, launch the synthetic demo on 127.0.0.1:4173 and verify one simulated message from queue to terminal reply. Tell me the actual test result and how to open the local page on the selected machine. Do not expose the server publicly, import personal chats, use account credentials, or enable native integrations without my explicit approval. If the environment cannot complete a step, tell me exactly which step and why.
 
 ### Try the workflow
 
@@ -70,7 +74,9 @@ DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话�
 
 **一键选择体验：** 打开 Test task B，点击明确选项即发送一条普通模拟消息，旧选项只展示，不执行平台审批。其他草稿、附件及引用不会被覆盖。
 
-**0.3.3 是虚构数据演示版，不是官方 OpenAI 产品。** 每一条模拟回复都明确标注，模拟定时任务不会修改真实计划，暂未启用真实 Dot 原生派发、实时流式回复、事件 Webhook 或真实账户接入。
+**0.3.4 新增：** 优先处理各独立会话可领取的队列首条消息；回执缺失或错误时保留原请求键和草稿，仅凭精确历史核对恢复，不自动重发；加强租约过期与最终回复的状态保护，并减少不必要的聊天刷新。未启用真实原生派发或实时流式回复。
+
+**0.3.4 是虚构数据演示版，不是官方 OpenAI 产品。** 每一条模拟回复都明确标注，模拟定时任务不会修改真实计划，暂未启用真实 Dot 原生派发、实时流式回复、事件 Webhook 或真实账户接入。
 
 准备 Git、Bash、npm 和 Node.js（推荐 24，最低声明版本 22.13；Windows 可通过 WSL 使用 Bash），复制上方 Quick start 命令，在同一台机器的浏览器打开 <http://127.0.0.1:4173>。停止时按 Ctrl+C。
 
@@ -78,7 +84,7 @@ DotsHarbor 是独立的 AI 任务与会话工作台原型：集中管理会话�
 
 在你的 Dot 或编码助手中粘贴这段话。如果它需要工作区权限，请按实际需求授权；仅发送仓库链接不会自动安装或连接账号。
 
-> 请检查公开项目 [DotsHarbor](https://github.com/molimao/DotsHarbor)，在一个新的本地工作区执行。先检查 Git、Bash、npm 和 Node.js（推荐 24），克隆 v0.3.3 标签，阅读 package.json 和安全说明，依次执行 npm ci --ignore-scripts、npm run build、npm run validate、npm test。通过后在 127.0.0.1:4173 启动虚构数据演示，测试一条模拟消息从排队到最终回复，并把真实测试结果、开发服务地址和打开方式告诉我。不要公网暴露服务，不导入个人会话，不使用账号密钥，未经我明确批准不得启用原生集成。如果某一步无法完成，请说明具体原因。
+> 请检查公开项目 [DotsHarbor](https://github.com/molimao/DotsHarbor)，在一个新的本地工作区执行。先检查 Git、Bash、npm 和 Node.js（推荐 24），克隆 v0.3.4 标签，阅读 package.json 和安全说明，依次执行 npm ci --ignore-scripts、npm run build、npm run validate、npm test。通过后在 127.0.0.1:4173 启动虚构数据演示，测试一条模拟消息从排队到最终回复，并把真实测试结果、开发服务地址和打开方式告诉我。不要公网暴露服务，不导入个人会话，不使用账号密钥，未经我明确批准不得启用原生集成。如果某一步无法完成，请说明具体原因。
 
 ### 体验顺序
 

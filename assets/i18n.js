@@ -3,6 +3,13 @@ const EN={" · 北京时间 · ":" · Beijing time · "," · 待处理 ":" · pe
 const supported=['en','zh-CN'],key='dotsharbor:locale:v1';
 function detect(){try{const saved=root.localStorage?.getItem(key);if(supported.includes(saved))return saved}catch{}return /^zh(?:-|$)/i.test(root.navigator?.language||'')?'zh-CN':'en'}
 Object.assign(EN,{"可选回复": "Reply options", "历史选项 · 仅供查看": "Earlier options · read only", "点击即发送普通回复。不会执行平台审批；先处理其他草稿、引用或附件。": "Selecting sends a normal reply. It does not approve anything on a platform. Resolve other drafts, quotes or attachments first.", "这是较早消息或已归档会话中的选项，不可直接操作。": "These options belong to an earlier or archived message and are inactive.", "发送普通回复": "Send normal reply", "现有草稿、引用或附件已保留；处理后可直接选择": "Your draft, quote or attachment was kept. Resolve it before selecting."});
+Object.assign(EN,{
+ ' 条 · 仅本机模拟':' · local simulation only',
+ '已交给本机模拟器':'Sent to local simulator',
+ '已回应选项':'Option answered',
+ '已核对收件记录，未重发':'Receipt confirmed from history. Nothing was resent.',
+ '选项已更新或冲突，未提交新回复。请核对最新消息。':'Options changed or were already answered. Check the latest message. No new reply was sent.'
+});
 let locale=detect();const REVERSE=Object.fromEntries(Object.entries(EN).map(([zh,en])=>[en,zh]));function t(s){if(typeof s!=='string')return s;return locale==='en'?(EN[s]??s):(ZH[s]??REVERSE[s]??s)}
 function apply(doc=root.document){if(!doc)return;doc.documentElement.lang=locale;for(const e of doc.querySelectorAll('[data-i18n]'))e.textContent=t(e.dataset.i18n);for(const a of ['title','aria-label','placeholder'])for(const e of doc.querySelectorAll('[data-i18n-'+a+']'))e.setAttribute(a,t(e.getAttribute('data-i18n-'+a)));const select=doc.getElementById('locale');if(select)select.value=locale}
 function set(next){if(!supported.includes(next))return false;locale=next;try{root.localStorage?.setItem(key,next)}catch{}apply();return true}

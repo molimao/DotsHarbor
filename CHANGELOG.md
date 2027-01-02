@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.3.4 (synthetic preview)
+- Prioritize eligible queue heads across conversations and recover expired local leases without letting blocked work starve another task.
+- Preserve draft, request key and request body when a receipt is missing or mismatched; recover only from an exact saved history match, without automatic message replay.
+- Strengthen transactional checks for attachment/message writes, lease ownership and terminal replies; avoid redundant transcript rendering and sidebar queries.
+- Extend synthetic queue, expiry, reconnect and receipt regressions. Real account access, native dispatch, native approvals, streaming and actual schedule changes remain disabled.
 ## 0.3.3 (synthetic preview)
 - Bilingual explicit assistant reply choices, one-click normal message submission and read-only historical options.
 - Preserve unrelated drafts, quotes and attachments; retry a lost receipt using the same idempotency key.

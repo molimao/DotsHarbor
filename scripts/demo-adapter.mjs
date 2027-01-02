@@ -2,11 +2,13 @@
 // Its dependencies are injected and its admission/terminal IDs exist only in this demo process.
 export function createDemoAdapter({rpc,now=Date.now,uuid=()=>crypto.randomUUID(),delayMs=1600}={}) {
  if(typeof rpc!=='function'||!Number.isFinite(delayMs)||delayMs<0)throw TypeError('Invalid demo adapter configuration');
- const admitted=new Map(); let busy=false;
+ const admitted=new Map(); let busy=false,after=null;
  async function tick(){
   if(busy)return {busy:true};busy=true;
   try{
-   const terminal=(await rpc('list_dispatched',{limit:50})).messages||[];
+   const page=await rpc('list_dispatched',{limit:50,...(after?{after}:{})});
+   const terminal=page.messages||[];
+   after=page.nextCursor||null;
    for(const m of terminal){
     const a=admitted.get(m.messageId);
     // Never invent terminal receipts for unknown turns; they remain visible as awaiting reconciliation.
@@ -16,6 +18,7 @@ export function createDemoAdapter({rpc,now=Date.now,uuid=()=>crypto.randomUUID()
    }
    const pending=(await rpc('list_pending',{limit:50})).messages||[];
    for(const m of pending){
+    if(m.blocked)continue;
     if(m.expired){await rpc('recover_expired',{messageId:m.id});continue;}
     const claimId=uuid(),claimed=await rpc('claim',{messageId:m.id,claimId,quoteAware:true});
     if(claimed.status!=='claimed')continue;

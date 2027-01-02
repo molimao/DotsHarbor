@@ -4,10 +4,10 @@
 
 ## 当前支持：本地演示
 
-0.3.3 是仅限本地的虚构数据演示版。需要 Git、Bash、npm 和 Node.js >=22.13（推荐 Node 24）。Windows 可通过 WSL 使用 Bash。基础演示不需要模型 API、任何账号登录、数据库服务或 Playwright。
+0.3.4 是仅限本地的虚构数据演示版。需要 Git、Bash、npm 和 Node.js >=22.13（推荐 Node 24）。Windows 可通过 WSL 使用 Bash。基础演示不需要模型 API、任何账号登录、数据库服务或 Playwright。
 
 ```bash
-git clone --branch v0.3.3 --depth 1 https://github.com/molimao/DotsHarbor.git
+git clone --branch v0.3.4 --depth 1 https://github.com/molimao/DotsHarbor.git
 cd DotsHarbor
 node --version
 npm ci --ignore-scripts
